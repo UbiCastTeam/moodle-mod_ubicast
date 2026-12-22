@@ -43,6 +43,10 @@ $string['form_resource_help'] = 'Select resource from Nudgis. You can also copy-
 // Settings page strings.
 $string['settings_url'] = 'Nudgis base URL';
 $string['settings_url_help'] = 'Enter the Nudgis base URL. Example: "https://nudgis.ubicast.tv".';
+$string['settings_url_invalid'] = 'Enter a valid http or https URL. Example: "https://nudgis.ubicast.tv".';
+$string['settings_url_credentials'] = 'The URL must not contain a username or a password.';
+$string['settings_url_queryfragment'] = 'The URL must not contain a query string ("?…") or a fragment ("#…").';
+$string['settings_url_path'] = 'The URL must not contain a path: only enter the scheme, the domain and optionally the port. Example: "https://nudgis.ubicast.tv".';
 $string['settings_ltikey'] = 'Nudgis LTI key';
 $string['settings_ltikey_help'] = 'Enter the Nudgis LTI key. An LTI key looks like "xmz9GgcutbUvwDFNBzHMryMmzyX7wy".';
 $string['settings_ltisecret'] = 'Nudgis LTI secret';

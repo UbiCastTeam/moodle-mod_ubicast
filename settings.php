@@ -27,7 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 if ($ADMIN->fulltree) {
     require_once($CFG->libdir . '/resourcelib.php');
 
-    $settings->add(new admin_setting_configtext('ubicast/ubicast_url',
+    $settings->add(new \mod_ubicast\admin\setting_configurl('ubicast/ubicast_url',
         get_string('settings_url', 'ubicast'),
         get_string('settings_url_help', 'ubicast'), ''));
 

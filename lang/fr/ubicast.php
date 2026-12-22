@@ -38,11 +38,15 @@ $string['ubicast:view'] = 'Voir la ressource Nudgis';
 // Forms strings.
 $string['form_resource_header'] = 'Ressource';
 $string['form_resource'] = 'ID de la ressource';
-$string['form_resource_help'] = 'Sélectionnez une ressource. Vous pouvez aussi copier-coller un ID de ressource (exemple: "v124cbdfb0e5c9e28a30").';
+$string['form_resource_help'] = 'Sélectionnez une ressource. Vous pouvez aussi copier-coller un ID de ressource (exemple : "v124cbdfb0e5c9e28a30").';
 
 // Settings page strings.
 $string['settings_url'] = 'URL du portail Nudgis';
-$string['settings_url_help'] = 'Entrez l\'URL du portail Nudgis. Par exemple: "https://nudgis.ubicast.tv".';
+$string['settings_url_help'] = 'Entrez l\'URL du portail Nudgis. Par exemple : "https://nudgis.ubicast.tv".';
+$string['settings_url_invalid'] = 'Entrez une URL http ou https valide. Par exemple : "https://nudgis.ubicast.tv".';
+$string['settings_url_credentials'] = 'L\'URL ne doit contenir ni nom d\'utilisateur ni mot de passe.';
+$string['settings_url_queryfragment'] = 'L\'URL ne doit contenir ni paramètres de requête (« ?… ») ni fragment (« #… »).';
+$string['settings_url_path'] = 'L\'URL ne doit pas contenir de chemin : saisissez uniquement le protocole, le domaine et éventuellement le port. Par exemple : "https://nudgis.ubicast.tv".';
 $string['settings_ltikey'] = 'Clé LTI du portail Nudgis';
 $string['settings_ltikey_help'] = 'Entrez la clé LTI du portail Nudgis. Une clé valide ressemble à "xmz9GgcutbUvwDFNBzHMryMmzyX7wy".';
 $string['settings_ltisecret'] = 'Secret LTI du portail Nudgis';

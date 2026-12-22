@@ -24,7 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-$plugin->version   = 2026122200;          // The current module version (Date: YYYYMMDDXX).
+$plugin->version   = 2026122201;          // The current module version (Date: YYYYMMDDXX).
 $plugin->requires  = 2023042400;  // 4.2  // Requires this Moodle version.
 $plugin->component = 'mod_ubicast';       // Full name of the plugin (used for diagnostics).
 $plugin->release   = '4.17';              // Human-readable version name.
