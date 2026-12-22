@@ -19,20 +19,21 @@
 
     This template renders the mobile page.
 
+    The button opens the Moodle launch page in the browser: "core-link" adds an
+    auto-login key to URLs of the Moodle site so the user is logged in there.
+
     Example context (json):
     {
-        "endpoint": "Direct url to ubicast resource",
-        "launch_activity_mobile": "String for button label"
+        "launchurl": "https://moodle.example.com/mod/ubicast/launch.php?id=1&mediaid=v1234",
+        "launch_activity_mobile": "Open in browser"
     }
 }}
 {{=<% %>=}}
 <ion-content>
   <div class="list-item-limited-width">
-    <ion-button expand="block" class ion-margin ion-text-wrap md button button-block button-solid ion-activatable ion-focusable hydratedicon-start>
-      <a id="ubicast_endpoint" href="<% endpoint %>" style="color: inherit;text-decoration: inherit;">
-        <% launch_activity_mobile %>
-        <ion-icon name="fas-external-link-alt" slot="end" aria-hidden="true" ng-reflect-name="fas-external-link-alt" src="assets/fonts/font-awesome/solid/external-link-alt.svg" class="faicon md hydrated" role="img"></ion-icon>
-      </a>
+    <ion-button expand="block" class="ion-margin ion-text-wrap" core-link href="<% launchurl %>">
+      <% launch_activity_mobile %>
+      <ion-icon name="fas-up-right-from-square" slot="end" aria-hidden="true"></ion-icon>
     </ion-button>
   </div>
 </ion-content>

@@ -35,10 +35,6 @@ $addons = array(
                 ),
                 'delegate' => 'CoreCourseModuleDelegate',
                 'method' => 'mobile_course_view',
-                'styles' => array(
-                    'url' => $CFG->wwwroot . '/mod/ubicast/css/style_app.css',
-                    'version' => '1.0',
-                ),
                 'displayrefresh' => true,
                 'displayopeninbrowser' => true
             )
