@@ -51,7 +51,7 @@ class mod_ubicast_mod_form extends moodleform_mod {
                     <iframe class="ubicast-iframe" style="margin: 0; width: 450px; height: 10px;" src="" frameborder="0"></iframe>
                 </div>
             </div>
-            <script type="text/javascript" src="' . $CFG->wwwroot . '/mod/ubicast/statics/media_selector.js?_=m10"></script>
+            <script type="text/javascript" src="' . $CFG->wwwroot . '/mod/ubicast/statics/media_selector.js?_=m12"></script>
             <script type="text/javascript">
                 var mainMediaSelector = new window.MediaSelector({
                     moodleURL: "' . $CFG->wwwroot . '/mod/ubicast/lti.php?id=' . $COURSE->id . '",
@@ -60,10 +60,9 @@ class mod_ubicast_mod_form extends moodleform_mod {
                     target: "id_resource_mod_ubicast"
                 });
             </script>');
-        $mform->addElement('text', 'mediaid', get_string('form_resource', 'ubicast'), [
-            'size' => '20',
-            'onchange' => "javascript: this.value = ((new RegExp('(?:^|/)([cvlp][a-z0-9]{19})($:^|/)').exec(this.value)) || [null, this.value])[1]"
-        ]);
+        // A pasted URL is replaced by the resource ID it contains by the media selector script
+        // (client side) and by \mod_ubicast\local\resource_id::clean() (server side).
+        $mform->addElement('text', 'mediaid', get_string('form_resource', 'ubicast'), ['size' => '20']);
         $mform->addHelpButton('mediaid', 'form_resource', 'ubicast');
         $mform->setType('mediaid', PARAM_TEXT);
         $mform->addRule('mediaid', null, 'required', null, 'client');
@@ -73,5 +72,23 @@ class mod_ubicast_mod_form extends moodleform_mod {
 
         // Add standard buttons, common to all modules.
         $this->add_action_buttons();
+    }
+
+    /**
+     * Validate the form data.
+     *
+     * @param array $data Array of ("fieldname" => value) of submitted data.
+     * @param array $files Array of uploaded files "element_name" => tmp_file_path.
+     * @return array Array of ("fieldname" => error message).
+     */
+    public function validation($data, $files) {
+        $errors = parent::validation($data, $files);
+        $mediaid = $data['mediaid'] ?? '';
+        if (\mod_ubicast\local\resource_id::is_invalid($mediaid)) {
+            $errors['mediaid'] = get_string('form_resource_invalid', 'ubicast');
+        } else if (\mod_ubicast\local\resource_id::clean($mediaid) === '') {
+            $errors['mediaid'] = get_string('required');
+        }
+        return $errors;
     }
 }

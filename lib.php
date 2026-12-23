@@ -126,8 +126,7 @@ function ubicast_get_post_actions() {
 function ubicast_add_instance($data, $mform): int {
     global $CFG, $DB;
 
-    $data->name = $data->name;
-    $data->mediaid = $data->mediaid;
+    $data->mediaid = \mod_ubicast\local\resource_id::clean($data->mediaid);
 
     $data->timemodified = time();
     $data->id = $DB->insert_record('ubicast', $data);
@@ -151,8 +150,7 @@ function ubicast_add_instance($data, $mform): int {
 function ubicast_update_instance($data, $mform): bool {
     global $CFG, $DB;
 
-    $data->name = $data->name;
-    $data->mediaid = $data->mediaid;
+    $data->mediaid = \mod_ubicast\local\resource_id::clean($data->mediaid);
 
     $data->timemodified = time();
     $data->id = $data->instance;

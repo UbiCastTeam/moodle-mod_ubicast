@@ -38,7 +38,8 @@ $string['ubicast:view'] = 'View Nudgis resource';
 // Forms strings.
 $string['form_resource_header'] = 'Resource';
 $string['form_resource'] = 'Resource ID';
-$string['form_resource_help'] = 'Select resource from Nudgis. You can also copy-paste a resource ID manually (example: "v124cbdfb0e5c9e28a30").';
+$string['form_resource_help'] = 'Select a resource from Nudgis. You can also paste a resource ID manually (example: "v124cbdfb0e5c9e28a30"). When a Nudgis permalink (example: "https://nudgis.example.com/permalink/v124cbdfb0e5c9e28a30/") is pasted into this field, the resource ID will be extracted automatically.';
+$string['form_resource_invalid'] = 'This value is neither a resource ID nor a Nudgis permalink.';
 
 // Settings page strings.
 $string['settings_url'] = 'Nudgis base URL';

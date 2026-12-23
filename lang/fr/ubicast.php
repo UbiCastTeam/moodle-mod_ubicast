@@ -38,7 +38,8 @@ $string['ubicast:view'] = 'Voir la ressource Nudgis';
 // Forms strings.
 $string['form_resource_header'] = 'Ressource';
 $string['form_resource'] = 'ID de la ressource';
-$string['form_resource_help'] = 'Sélectionnez une ressource. Vous pouvez aussi copier-coller un ID de ressource (exemple : "v124cbdfb0e5c9e28a30").';
+$string['form_resource_help'] = 'Sélectionnez une ressource de Nudgis. Vous pouvez aussi coller manuellement un ID de ressource (exemple : "v124cbdfb0e5c9e28a30"). Lorsqu\'un lien permanent Nudgis (exemple : "https://nudgis.example.com/permalink/v124cbdfb0e5c9e28a30/") est collé dans ce champ, l\'ID de la ressource sera extrait automatiquement.';
+$string['form_resource_invalid'] = 'Cette valeur n\'est ni un ID de ressource ni un lien permanent Nudgis.';
 
 // Settings page strings.
 $string['settings_url'] = 'URL du portail Nudgis';
